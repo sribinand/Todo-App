@@ -37,43 +37,35 @@ const Todo = () => {
   };
 
   return (
-    <div className="container">
-      <h1>TODO APP</h1>
-      <form className='form-group' onSubmit={handleSubmit}>
-        <input
-          type="text"
-          value={todo}
-          placeholder="Enter your todo"
-          className='form-control'
-          onChange={(e) => setTodo(e.target.value)}
-        />
-        <button type="submit">{editId ? 'EDIT' : 'ADD'}</button>
-      </form>
+   
+   <div className="todo-container">
+  <h1 className="title">📝 Todo App</h1>
+  <form className="todo-form" onSubmit={handleSubmit}>
+    <input
+      type="text"
+      value={todo}
+      placeholder="What do you want to do?"
+      className="todo-input"
+      onChange={(e) => setTodo(e.target.value)}
+    />
+    <button type="submit" className="todo-btn">
+      {editId ? 'Update' : 'Add'}
+    </button>
+  </form>
 
-      <div className='list'>
-        <ul>
-          {todos.map((t) => (
-            <li className='list-items' key={t.id}>
-              <div className='list-item-list'>{t.list}</div>
-              <span>
-                <FiEdit
-                  className='list-item-icons'
-                  id='edit'
-                  title='Edit'
-                  onClick={() => onEdit(t.id)}
-                />
-                <MdDeleteForever
-                  className='list-item-icons'
-                  id='delete'
-                  title='Delete'
-                  onClick={() => onDelete(t.id)}
-                />
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
+  <ul className="todo-list">
+    {todos.map((t) => (
+      <li className="todo-item" key={t.id}>
+        <span className="todo-text">{t.list}</span>
+        <div className="todo-actions">
+          <FiEdit title="Edit" onClick={() => onEdit(t.id)} />
+          <MdDeleteForever title="Delete" onClick={() => onDelete(t.id)} />
+        </div>
+      </li>
+    ))}
+  </ul>
+</div>
+
   );
 };
 

@@ -1,64 +1,94 @@
-.container{
-    width: 40%;
-    margin-top: 50px;
-    background-color:rgb(90, 211, 110) ;
-    border: none;
-    padding: 30px;
-    border-radius: 10px;
+.todo-container {
+  max-width: 600px;
+  margin: 60px auto;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
-h1{
-    text-align: center;
-    color: white;
-}
-.form-group{
-    display:flex;
-    flex-direction: row;
-    margin: 20px;
-    width: auto;
 
+.title {
+  text-align: center;
+  color: #2d3748;
+  margin-bottom: 25px;
+  font-size: 2rem;
+  font-weight: bold;
 }
-button{
-    margin-left: 10px;
-    background-color: transparent;
-    color:white;
-    border-radius: 5;
-    padding: 10px;
-    width: 20%;
-    font-weight: bold;
-    cursor: pointer;
 
+.todo-form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
 }
-.list{
-    margin-top: 30px !important;
-    
-}
- li{
-    margin-bottom: 15px;
-    margin-left: -12px;
-    background-color: white !important;
-    color: rgb(12, 11, 11) !important;
-    border: none !important;
-    list-style-type:none;
-    border-radius:5px ;
-    padding: 10px;
 
+.todo-input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+}
 
+.todo-input:focus {
+  border-color: #3182ce;
 }
-.list-items{
-    display: flex;
-}
-.list-items .list-item-list{
-    flex: 1;
 
+.todo-btn {
+  background: #3182ce;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
 }
-.list-items .list-item-icons{
-    padding-left: 5px ;
-    font-size: 26px;
-    cursor: pointer;
+
+.todo-btn:hover {
+  background: #2b6cb0;
 }
-#edit{
-    color: #007bff;
+
+.todo-list {
+  list-style: none;
+  padding: 0;
 }
-#delete{
-    color: red;
+
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  background: #f7fafc;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  align-items: center;
+  transition: all 0.2s ease-in-out;
+}
+
+.todo-item:hover {
+  background: #edf2f7;
+}
+
+.todo-text {
+  font-size: 16px;
+  color: #2d3748;
+}
+
+.todo-actions svg {
+  font-size: 20px;
+  margin-left: 15px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.todo-actions svg:hover {
+  transform: scale(1.2);
+}
+
+.todo-actions svg:first-child {
+  color: #4299e1;
+}
+
+.todo-actions svg:last-child {
+  color: #e53e3e;
 }
